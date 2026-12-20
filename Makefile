@@ -1,29 +1,23 @@
-CC = gcc
-CFLAGS = -Wall -Wextra -Werror -std=c11
+CFLAGS ?= -std=c11 -Wall -Wextra -Werror -pedantic
+BUILD = build
 
-SRC_DIR = src
-BUILD_DIR = build
-
-.PHONY: all door_struct stack_test clean
-
+.PHONY: all door_struct stack_test test clean
 all: door_struct stack_test
 
-door_struct: $(BUILD_DIR)/Quest_1
+door_struct: $(BUILD)/Quest_1
+stack_test: $(BUILD)/Quest_3
 
-$(BUILD_DIR)/Quest_1: $(SRC_DIR)/dmanager_module.o $(SRC_DIR)/door_struct.o | $(BUILD_DIR)
-	$(CC) $(CFLAGS) $^ -o $@
+$(BUILD)/Quest_1: src/dmanager_module.c src/door_struct.c src/door_struct.h
+$(BUILD)/Quest_3: src/stack_test.c src/stack.c src/stack.h
 
-stack_test: $(BUILD_DIR)/Quest_3
+$(BUILD)/Quest_1 $(BUILD)/Quest_3: Makefile | $(BUILD)
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(filter %.c,$^) $(LDFLAGS) $(LDLIBS) -o $@
 
-$(BUILD_DIR)/Quest_3: $(SRC_DIR)/stack_test.o $(SRC_DIR)/stack.o | $(BUILD_DIR)
-	$(CC) $(CFLAGS) $^ -o $@
+$(BUILD):
+	mkdir -p $@
 
-$(SRC_DIR)/%.o: $(SRC_DIR)/%.c
-	$(CC) $(CFLAGS) -c $< -o $@
-
-$(BUILD_DIR):
-	mkdir -p $(BUILD_DIR)
+test: stack_test
+	./$(BUILD)/Quest_3
 
 clean:
-	rm -f $(SRC_DIR)/*.o
-	rm -rf $(BUILD_DIR)
+	$(RM) $(BUILD)/Quest_1 $(BUILD)/Quest_3

@@ -8,35 +8,17 @@
 #define MAX_ID_SEED 10000
 
 void initialize_doors(struct door* doors);
-void sort_doors(struct door* doors, int count);
 void print_doors(const struct door* doors, int count);
 
-int main() {
+int main(void) {
     struct door doors[DOORS_COUNT];
 
     initialize_doors(doors);
-
-    for (int i = 0; i < DOORS_COUNT; i++) {
-        doors[i].status = 0;
-    }
-
+    close_doors(doors, DOORS_COUNT);
     sort_doors(doors, DOORS_COUNT);
-
     print_doors(doors, DOORS_COUNT);
 
     return 0;
-}
-
-void sort_doors(struct door* doors, int count) {
-    for (int i = 0; i < count - 1; i++) {
-        for (int j = 0; j < count - 1 - i; j++) {
-            if (doors[j].id > doors[j + 1].id) {
-                struct door temp = doors[j];
-                doors[j] = doors[j + 1];
-                doors[j + 1] = temp;
-            }
-        }
-    }
 }
 
 void print_doors(const struct door* doors, int count) {
